@@ -1,0 +1,78 @@
+name: Cinema City Ticket Watcher
+
+on:
+  schedule:
+    # Každých 5 minut (GitHub Actions může mít u bezplatného plánu mírné zpoždění)
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_telegram:
+        description: "Poslat pouze testovací zprávu na Telegram"
+        required: false
+        default: false
+        type: boolean
+      date_from:
+        description: "Volitelně přepsat datum od (YYYY-MM-DD, např. 2026-12-20)"
+        required: false
+        default: ""
+        type: string
+      seat_count:
+        description: "Volitelně přepsat počet míst vedle sebe (např. 2 pro test)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cinema-city-ticket-watcher
+  cancel-in-progress: false
+
+jobs:
+  check-tickets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run watcher
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INPUT_TEST_TELEGRAM: ${{ inputs.test_telegram }}
+          INPUT_DATE_FROM: ${{ inputs.date_from }}
+          INPUT_SEAT_COUNT: ${{ inputs.seat_count }}
+        run: |
+          if [ "$INPUT_TEST_TELEGRAM" = "true" ]; then
+            python watcher.py --test-telegram
+            exit 0
+          fi
+          ARGS=(--once)
+          if [ -n "$INPUT_DATE_FROM" ]; then
+            ARGS+=(--date-from "$INPUT_DATE_FROM")
+          fi
+          if [ -n "$INPUT_SEAT_COUNT" ]; then
+            ARGS+=(--seat-count "$INPUT_SEAT_COUNT")
+          fi
+          python watcher.py "${ARGS[@]}"
+
+      - name: Persist state.json if changed
+        if: ${{ inputs.test_telegram != true && inputs.date_from == '' && inputs.seat_count == '' }}
+        run: |
+          if [ -f state.json ] && [ -n "$(git status --porcelain state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add state.json
+            git commit -m "chore: update watcher state [skip ci]"
+            git push
+          fi

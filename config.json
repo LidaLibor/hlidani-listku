@@ -1,0 +1,19 @@
+{
+  "cinema_id": "1052",
+  "cinema_name": "Cinema City Praha Flora",
+  "movie_id": "8105s2r",
+  "movie_title": "Duna: část třetí",
+  "require_imax": true,
+  "date_from": "2027-01-01",
+  "date_to": null,
+  "time_from": "16:00",
+  "time_to": "20:00",
+  "target_row": 8,
+  "center_seat": 19.5,
+  "seat_count": 6,
+  "max_center_distance": null,
+  "exclude_wheelchair": true,
+  "poll_interval_seconds": 300,
+  "telegram_bot_token": "",
+  "telegram_chat_id": ""
+}

@@ -1,9 +1,6 @@
 name: Cinema City Ticket Watcher
 
 on:
-  schedule:
-    # Každých 5 minut (GitHub Actions může mít u bezplatného plánu mírné zpoždění)
-    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       test_telegram:

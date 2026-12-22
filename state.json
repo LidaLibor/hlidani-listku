@@ -1,3 +1,58 @@
 {
-  "alerted": {}
+  "alerted": {
+    "307398": {
+      "date": "2027-01-01",
+      "start_time": "17:20",
+      "signature": "1_18_8,1_19_8,1_20_8,1_21_8,1_22_8,1_23_8",
+      "range": "17–22",
+      "center_distance": 0.0,
+      "still_available": true,
+      "alerted_at": "2026-12-22T15:01:27"
+    },
+    "307404": {
+      "date": "2027-01-02",
+      "start_time": "19:00",
+      "signature": "1_14_8,1_15_8,1_16_8,1_17_8,1_18_8,1_19_8",
+      "range": "21–26",
+      "center_distance": 4.0,
+      "still_available": true,
+      "alerted_at": "2026-12-22T15:01:28"
+    },
+    "307409": {
+      "date": "2027-01-03",
+      "start_time": "19:00",
+      "signature": "1_23_8,1_24_8,1_25_8,1_26_8,1_27_8,1_28_8",
+      "range": "12–17",
+      "center_distance": 5.0,
+      "still_available": true,
+      "alerted_at": "2026-12-22T15:01:29"
+    },
+    "307414": {
+      "date": "2027-01-04",
+      "start_time": "18:20",
+      "signature": "1_22_8,1_23_8,1_24_8,1_25_8,1_26_8,1_27_8",
+      "range": "13–18",
+      "center_distance": 4.0,
+      "still_available": true,
+      "alerted_at": "2026-12-22T15:01:32"
+    },
+    "307420": {
+      "date": "2027-01-05",
+      "start_time": "18:20",
+      "signature": "1_22_8,1_23_8,1_24_8,1_25_8,1_26_8,1_27_8",
+      "range": "13–18",
+      "center_distance": 4.0,
+      "still_available": true,
+      "alerted_at": "2026-12-22T15:01:34"
+    },
+    "307427": {
+      "date": "2027-01-06",
+      "start_time": "18:20",
+      "signature": "1_22_8,1_23_8,1_24_8,1_25_8,1_26_8,1_27_8",
+      "range": "13–18",
+      "center_distance": 4.0,
+      "still_available": true,
+      "alerted_at": "2026-12-22T15:01:35"
+    }
+  }
 }
